@@ -7,6 +7,9 @@ on:
 
 concurrency: generate-fonts
 
+env:
+  APPIMAGE_EXTRACT_AND_RUN: 1
+
 jobs:
   get-infomation:
     runs-on: ubuntu-latest
