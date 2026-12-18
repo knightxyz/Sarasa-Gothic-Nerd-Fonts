@@ -336,13 +336,13 @@ jobs:
 
       - run: ls -l
       - name: zip patched font files
-        run: zip -r sarasa-${{ matrix.styles }}-${{ matrix.orthographies }}-nerd-font.zip sarasa-${{ matrix.styles }}-${{ matrix.orthographies }}-*-nerd-font.ttf
+        run: 7z a -t7z -mx=9 sarasa-${{ matrix.styles }}-${{ matrix.orthographies }}-nerd-font.7z sarasa-${{ matrix.styles }}-${{ matrix.orthographies }}-*-nerd-font.ttf
       - run: ls -l
       - name: upload zip
         uses: actions/upload-artifact@v4
         with:
           name: sarasa-${{ matrix.styles }}-${{ matrix.orthographies }}-nerd-font.zip
-          path: sarasa-${{ matrix.styles }}-${{ matrix.orthographies }}-nerd-font.zip
+          path: sarasa-${{ matrix.styles }}-${{ matrix.orthographies }}-nerd-font.7z
 
   release:
     needs: zip
@@ -502,5 +502,5 @@ jobs:
       - name: release
         uses: ncipollo/release-action@v1
         with:
-          artifacts: '*.zip'
+          artifacts: '*.7z'
           token: ${{ secrets.WORKFLOW_PERSONAL_ACCESS_TOKEN }}
